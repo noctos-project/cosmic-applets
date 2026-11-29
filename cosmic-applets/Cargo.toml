@@ -4,6 +4,13 @@ version = "1.11.0"
 edition = "2024"
 license = "GPL-3.0-only"
 
+[features]
+default = ["battery", "bluetooth"]
+# The battery applet needs udev and the Linux DRM interface.
+battery = ["dep:cosmic-applet-battery"]
+# The bluetooth applet needs BlueZ.
+bluetooth = ["dep:cosmic-applet-bluetooth"]
+
 [build-dependencies]
 xdgen = "0.1"
 
@@ -11,8 +18,8 @@ xdgen = "0.1"
 cosmic-app-list = { path = "../cosmic-app-list" }
 cosmic-applet-audio = { path = "../cosmic-applet-audio" }
 cosmic-applet-a11y = { path = "../cosmic-applet-a11y" }
-cosmic-applet-battery = { path = "../cosmic-applet-battery" }
-cosmic-applet-bluetooth = { path = "../cosmic-applet-bluetooth" }
+cosmic-applet-battery = { path = "../cosmic-applet-battery", optional = true }
+cosmic-applet-bluetooth = { path = "../cosmic-applet-bluetooth", optional = true }
 cosmic-applet-minimize = { path = "../cosmic-applet-minimize" }
 cosmic-applet-network = { path = "../cosmic-applet-network" }
 cosmic-applet-notifications = { path = "../cosmic-applet-notifications" }

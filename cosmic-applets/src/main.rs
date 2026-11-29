@@ -20,7 +20,9 @@ fn main() -> cosmic::iced::Result {
         "cosmic-app-list" => cosmic_app_list::run(),
         "cosmic-applet-a11y" => cosmic_applet_a11y::run(),
         "cosmic-applet-audio" => cosmic_applet_audio::run(),
+        #[cfg(feature = "battery")]
         "cosmic-applet-battery" => cosmic_applet_battery::run(),
+        #[cfg(feature = "bluetooth")]
         "cosmic-applet-bluetooth" => cosmic_applet_bluetooth::run(),
         "cosmic-applet-minimize" => cosmic_applet_minimize::run(),
         "cosmic-applet-network" => cosmic_applet_network::run(),
